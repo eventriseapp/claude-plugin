@@ -12,16 +12,20 @@ Follow `eventrise-basics` for the organization, money units and confirmations.
 Ask only for what you don't have:
 
 - Event name, start and end date and time, and time zone
-- In person, online or both, and the venue name and address for in-person events
+- In person or online. For in-person events, the venue name and address. For online events, when to send ticket holders the join link
 - Ticket types: name, price, quantity (blank means unlimited) and any sales window
 - Who pays the fees, if the person cares (the organization default applies otherwise)
+
+Online events can only be free for now. If the person wants to charge for one, say so before you build anything. Don't work around it by setting the event up as in person. New events can't be both in person and online.
 
 If they want to repeat a past event, find it with `organization_list_events` and offer `organization_duplicate_event`, which copies tickets, venues, sessions and questions. Then change only what differs.
 
 ## 2. Build the draft
 
 1. `organization_create_event` with the name and dates, and no `status`. It starts as a draft, so nothing is public yet.
-2. Venue: reuse a saved place from `organization_list_saved_locations` when it matches, otherwise `organization_create_venue`.
+2. Where it happens:
+   - In person: reuse a saved place from `organization_list_saved_locations` when it matches, otherwise `organization_create_venue`.
+   - Online: pass `kind: "VIRTUAL"` when you create the event and skip the venue. Set `send_at` with `organization_update_event_online_access`. Ticket holders are emailed the join link then, or when the event starts if that's sooner. The link is private, so suggest adding it in the Eventrise dashboard on the event details page. Set it here only if the person gives it to you, and don't repeat it. You can't read it back, and it never goes in the event name, description or images. A tax category is optional for free events. If they want one, show the choices from `organization_list_event_tax_categories` and let them pick. Never choose for them or say whether tax applies.
 3. Tickets: `organization_create_ticket` for each type. Use `organization_calculate_ticket_price` to show what a buyer pays and what the organizer receives for each price.
 4. Images: `organization_create_event_image` takes a data URI (JPG, PNG or WEBP, 10 MB at most, five per event). The first image is the cover.
 5. Optional: custom checkout questions (`organization_create_custom_question`), sessions and speakers for multi-track events, and promo codes (see the `promotions` skill).
@@ -35,16 +39,20 @@ Call `organization_get_event_checklist` (or `organization_get_event_studio` for 
 - `payments_connected`: a paid event needs Stripe connected. Only the organizer can do this, in the Eventrise dashboard under Settings, Payments.
 - `account_confirmed`: every owner of the organization has to confirm their email address.
 - `future_end_date`: the event has already ended. Move the dates.
+- `online_access`: an online event needs a time to send the join link. Set `send_at`. The link itself can be added later.
+- `online_sales`: an online event has a paid ticket, a seat map or a fee that would charge buyers. Paid online events aren't available yet, so ask the person what to change.
+- `tax_category`: an online event that charges needs a tax category. Choosing one doesn't make paid online sales available.
 
 ## 4. Publish only on a clear yes
 
-Publishing makes the event page public and opens ticket sales. Show the event name, dates, venue and each ticket with its buyer price, then ask. On yes, call `organization_update_event` with `status: "PUBLISHED"`, then read the event back with `organization_get_event`.
+Publishing makes the event page public and opens ticket sales. Show the event name, dates, venue (for an online event, "Online" and when the join link goes out) and each ticket with its buyer price, then ask. On yes, call `organization_update_event` with `status: "PUBLISHED"`, then read the event back with `organization_get_event`.
 
 - If the status is `PUBLISHED`, tell the person the event is live.
 - If it is still a draft, Eventrise is holding the first publish for a quick review by the Eventrise team (this happens to some free events from new organizations). Tell the person it will go live once approved, and don't try to publish it again.
 
 ## After publishing
 
+- Change an online event's join link or instructions with `organization_update_event_online_access`. If ticket holders have already been emailed, they're emailed the change, so ask first. The send time can't change after the first email.
 - Stop sales but keep the page up: `organization_close_event` (reopen with `organization_reopen_event`).
 - Take the page down: `organization_unpublish_event`, which works only before the first completed order.
 - Cancel for good: `organization_cancel_event` refunds every buyer and cannot be undone. Confirm twice in plain words before you call it.
