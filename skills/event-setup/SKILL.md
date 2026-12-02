@@ -16,7 +16,7 @@ Ask only for what you don't have:
 - Ticket types: name, price, quantity (blank means unlimited) and any sales window
 - Who pays the fees, if the person cares (the organization default applies otherwise)
 
-Online events can only be free for now. If the person wants to charge for one, say so before you build anything. Don't work around it by setting the event up as in person. New events can't be both in person and online.
+Online events can be free or paid. A paid one needs a tax category, and buyers pay the tax rate the organizer sets on the event or ticket (none unless they set one). Never pick a rate or say whether tax applies. Online events can't use a seat map. New events can't be both in person and online.
 
 If they want to repeat a past event, find it with `organization_list_events` and offer `organization_duplicate_event`, which copies tickets, venues, sessions and questions. Then change only what differs.
 
@@ -25,7 +25,7 @@ If they want to repeat a past event, find it with `organization_list_events` and
 1. `organization_create_event` with the name and dates, and no `status`. It starts as a draft, so nothing is public yet.
 2. Where it happens:
    - In person: reuse a saved place from `organization_list_saved_locations` when it matches, otherwise `organization_create_venue`.
-   - Online: pass `kind: "VIRTUAL"` when you create the event and skip the venue. Set `send_at` with `organization_update_event_online_access`. Ticket holders are emailed the join link then, or when the event starts if that's sooner. The link is private, so suggest adding it in the Eventrise dashboard on the event details page. Set it here only if the person gives it to you, and don't repeat it. You can't read it back, and it never goes in the event name, description or images. A tax category is optional for free events. If they want one, show the choices from `organization_list_event_tax_categories` and let them pick. Never choose for them or say whether tax applies.
+   - Online: pass `kind: "VIRTUAL"` when you create the event and skip the venue. Set `send_at` with `organization_update_event_online_access`. Ticket holders are emailed the join link then, or when the event starts if that's sooner. The link is private, so suggest adding it in the Eventrise dashboard on the event details page. Set it here only if the person gives it to you, and don't repeat it. You can't read it back, and it never goes in the event name, description or images. A paid online event needs a tax category; for a free one it's optional. When one is needed or wanted, show the choices from `organization_list_event_tax_categories` and let them pick. Never choose for them or say whether tax applies.
 3. Tickets: `organization_create_ticket` for each type. Use `organization_calculate_ticket_price` to show what a buyer pays and what the organizer receives for each price.
 4. Images: `organization_create_event_image` takes a data URI (JPG, PNG or WEBP, 10 MB at most, five per event). The first image is the cover.
 5. Optional: custom checkout questions (`organization_create_custom_question`), sessions and speakers for multi-track events, and promo codes (see the `promotions` skill).
@@ -40,8 +40,8 @@ Call `organization_get_event_checklist` (or `organization_get_event_studio` for 
 - `account_confirmed`: every owner of the organization has to confirm their email address.
 - `future_end_date`: the event has already ended. Move the dates.
 - `online_access`: an online event needs a time to send the join link. Set `send_at`. The link itself can be added later.
-- `online_sales`: an online event has a paid ticket, a seat map or a fee that would charge buyers. Paid online events aren't available yet, so ask the person what to change.
-- `tax_category`: an online event that charges needs a tax category. Choosing one doesn't make paid online sales available.
+- `online_sales`: an online event has a seat map. Online events can't use one, so ask the person to turn it off.
+- `tax_category`: an online event that charges needs a tax category the organizer can use for paid tickets. Show the choices and let them pick.
 
 ## 4. Publish only on a clear yes
 

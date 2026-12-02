@@ -1,6 +1,6 @@
 ---
 name: eventrise-basics
-description: Ground rules for working with the Eventrise connector. Use whenever a request touches Eventrise events, tickets, orders, attendees, reports or money, before calling any Eventrise tool.
+description: Ground rules for working with the Eventrise connector. Use whenever a request touches Eventrise events, tickets, orders, attendees, reports, marketing or money, before calling any Eventrise tool.
 ---
 
 # Working with Eventrise
@@ -31,7 +31,7 @@ Eventrise is a ticketing and event management platform. The Eventrise connector 
 
 ## Ask before you change anything that matters
 
-Before any write that moves money, emails buyers, or is hard to undo, show the person exactly what will happen and wait for a clear yes. That includes publishing, unpublishing, closing or cancelling an event, refunds, cancelling orders, comps that email attendees, deleting anything, and locking a settlement. Never batch several of these into one confirmation.
+Before any write that moves money, emails buyers, sends marketing, or is hard to undo, show the person exactly what will happen and wait for a clear yes. That includes publishing, unpublishing, closing or cancelling an event, refunds, cancelling orders, comps that email attendees, scheduling a campaign or turning on an automation, deleting anything, and locking a settlement. Never batch several of these into one confirmation.
 
 ## Prefer the interactive views
 
