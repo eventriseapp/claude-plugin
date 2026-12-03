@@ -9,7 +9,7 @@ Follow `eventrise-basics` for the organization, money units and confirmations. E
 
 ## Work the queue
 
-1. `organization_get_refund_desk` shows pending requests one at a time with a previewed amount (in apps that show views). Elsewhere, list them with `organization_list_refund_requests` (pending by default, oldest first; `query` searches by buyer or order). Each request shows when it's due (`response_due_at`, five business days after the request) and whether it fits the refund policy the order was sold under (`policy_verdict`). Mention overdue ones first.
+1. `organization_get_refund_desk` shows pending requests one at a time with a previewed amount (in apps that show views). Elsewhere, list them with `organization_list_refund_requests` (pending by default, oldest first; `query` searches by buyer or order). Each request shows when it's due (`response_due_at`, five business days after the request) and whether it fits the order's refund policy (`policy_verdict`): the more generous of the policy the order was sold under and the event's current one. Mention overdue ones first.
 2. For each request, call `organization_preview_refund` with the ticket's `order_item_id`. It returns the most you can refund, fee by fee, and any add-ons on other orders that depend on this ticket.
 3. Show the buyer, ticket, event, the amount you propose and whether they keep the ticket. Ask the person to approve, change the amount, or reject.
 4. Approve with `organization_approve_refund` (`refund_amount_cents`, `refund_reason`, an optional message to the buyer). Reject with `organization_reject_refund` and a reason.
