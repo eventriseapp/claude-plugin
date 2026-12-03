@@ -9,10 +9,20 @@ Follow `eventrise-basics` for the organization, money units and confirmations. E
 
 ## Work the queue
 
-1. `organization_get_refund_desk` shows pending requests one at a time with a previewed amount (in apps that show views). Elsewhere, list them with `organization_list_refund_requests` (pending by default).
+1. `organization_get_refund_desk` shows pending requests one at a time with a previewed amount (in apps that show views). Elsewhere, list them with `organization_list_refund_requests` (pending by default, oldest first; `query` searches by buyer or order). Each request shows when it's due (`response_due_at`, five business days after the request) and whether it fits the refund policy the order was sold under (`policy_verdict`). Mention overdue ones first.
 2. For each request, call `organization_preview_refund` with the ticket's `order_item_id`. It returns the most you can refund, fee by fee, and any add-ons on other orders that depend on this ticket.
 3. Show the buyer, ticket, event, the amount you propose and whether they keep the ticket. Ask the person to approve, change the amount, or reject.
 4. Approve with `organization_approve_refund` (`refund_amount_cents`, `refund_reason`, an optional message to the buyer). Reject with `organization_reject_refund` and a reason.
+
+To answer many requests at once, `organization_create_refund_bulk_job` approves (each at its policy amount) or declines up to 200 in one job. Show the person the count and the list first, then poll `organization_get_refund_bulk_job` and report what was approved, declined or skipped, with each skip's reason.
+
+## Eventrise's fees
+
+On a refund the organizer gives, Eventrise keeps its platform fee and processing fee, even when the whole ticket is refunded. The organizer can choose to give the buyer those fees back too, paid out of the organizer's own money: pass `refund_eventrise_fees: true` on `organization_approve_refund` or `organization_refund_order_item`. The preview shows what that adds (`eventrise_platform_fee_refund_cents`, `eventrise_processing_fee_refund_cents`, and `full_refund_with_eventrise_fees_cents` for the whole ticket). Never turn it on unless the person asks; say who pays. Only a cancelled event returns Eventrise's fees at Eventrise's cost.
+
+## Auto-approve
+
+`organization_update_refund_auto_approve` turns on automatic approval for an event: a buyer's request that fits the policy is refunded at once when the organizer's Stripe balance covers it, and anything else waits in the queue with the reason it was skipped. Confirm with the person before switching it on.
 
 ## Refund without a request
 
