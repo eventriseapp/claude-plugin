@@ -1,7 +1,7 @@
 {
   "name": "eventrise",
   "displayName": "Eventrise",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Run your events from Claude: create events and tickets, track sales, manage attendees and check-in, send campaigns, handle refunds and settle up, all through your Eventrise account.",
   "author": {
     "name": "Eventrise",
