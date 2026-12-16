@@ -10,7 +10,7 @@ Follow `eventrise-basics` for the organization, money units and confirmations. E
 ## Work the queue
 
 1. `organization_get_refund_desk` shows pending requests one at a time with a previewed amount (in apps that show views). Elsewhere, list them with `organization_list_refund_requests` (pending by default, oldest first; `query` searches by buyer or order). Each request shows when it's due (`response_due_at`, five business days after the request) and whether it fits the order's refund policy (`policy_verdict`): the more generous of the policy the order was sold under and the event's current one. Mention overdue ones first.
-2. For each request, call `organization_preview_refund` with the ticket's `order_item_id`. It returns the most you can refund, fee by fee, and any add-ons on other orders that depend on this ticket.
+2. For each request, call `organization_preview_refund` with the ticket's `order_item_id`. It returns the most you can refund, fee by fee, and any add-ons, on this order or others, that depend on this ticket.
 3. Show the buyer, ticket, event, the amount you propose and whether they keep the ticket. Ask the person to approve, change the amount, or reject.
 4. Approve with `organization_approve_refund` (`refund_amount_cents`, `refund_reason`, an optional message to the buyer). Reject with `organization_reject_refund` and a reason.
 
@@ -34,7 +34,7 @@ On a refund the organizer gives, Eventrise keeps its platform fee and processing
 
 1. Pick the `refund_reason` with the person first. The tool needs it on every call, the dry run included.
 2. Call it with `dry_run: true`. That changes nothing and lists only the add-ons on other orders that depend on these tickets. It returns no refund amount.
-3. For the total, open the order with `organization_get_order` and call `organization_preview_refund` for each ticket that isn't refunded yet. Add up each `total_refund_cents`.
+3. For the total, open the order with `organization_get_order` and call `organization_preview_refund` for each ticket, including any that were only partly refunded. Add up `max_ticket_refund_cents` and `cancellation_fee_refund_cents`. Don't use `total_refund_cents`: it follows the refund policy, and a cancellation doesn't. Present the sum as the most that will be refunded, because it can include a little tax on Eventrise's fees that stays unrefunded. An order paid outside Eventrise refunds nothing through Stripe.
 4. Show the order, the tickets, the total refund and the dependent add-ons. Ask whether to include those add-ons (`include_order_item_ids`).
 5. Cancel only after a clear yes.
 

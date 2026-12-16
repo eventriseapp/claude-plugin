@@ -18,7 +18,7 @@ Follow `eventrise-basics` for the organization, money units and confirmations.
   - which tickets it covers, if not all
 - Group discounts apply on their own once a cart reaches a minimum quantity (`auto_apply` with `min_quantity`).
 - A code can also unlock hidden tickets or a presale.
-- `organization_update_promo_code` leaves out what you don't send, so it can't clear a limit. Say so if the person asks to remove one.
+- `organization_update_promo_code` changes only what you send. Send `null` to clear `max_tickets` or `max_tickets_per_order`. It can't clear the total uses or the dates; say so if the person asks.
 - Turn a code off but keep its history with `organization_archive_promo_code` (`organization_unarchive_promo_code` brings it back). `organization_delete_promo_code` archives instead of deleting when orders used the code.
 - Results: `organization_report_promo_code_usage`.
 

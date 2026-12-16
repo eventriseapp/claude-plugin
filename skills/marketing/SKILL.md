@@ -55,7 +55,7 @@ Results: `organization_get_marketing_campaign` (with its report once sent), `org
 ## Contacts and consent
 
 - Find people with `organization_list_marketing_contacts` and `organization_get_marketing_contact`. Contacts are personal data: share only what the question needs.
-- Respect consent and suppressions. Never message someone without consent or work around an unsubscribe, complaint or bounce. `organization_list_marketing_suppressions` shows who never gets email. `organization_remove_marketing_suppression` lifts only the ones the team or an import added, and only on the person's say.
+- Respect consent and suppressions. Never message someone without consent or work around an unsubscribe, complaint or bounce. `organization_list_marketing_suppressions` shows who never gets email. `organization_remove_marketing_suppression` lifts only the ones the team added by hand, and only on the person's say. Imports, unsubscribes, complaints, bounces and erasures can't be lifted.
 - `organization_create_marketing_import` imports a CSV, and the organization attests to how those people agreed. Ask the person before you import. The plan caps the number of contacts.
 - `organization_erase_marketing_contact` permanently erases someone at their request and can't be undone. Confirm twice. `organization_get_marketing_contact_export` answers a request for their data.
 
@@ -63,7 +63,7 @@ Results: `organization_get_marketing_campaign` (with its report once sent), `org
 
 - `organization_create_marketing_form` makes a signup, presale or waitlist form whose public page goes live at once. `organization_archive_marketing_form` takes the page down.
 - Reusable content: `organization_list_marketing_templates` and `organization_create_marketing_template`. Email images: `organization_create_marketing_image`.
-- `organization_release_marketing_waitlist` messages the waitlist's confirmed signups. Confirm first.
+- `organization_release_marketing_waitlist` triggers the live automations that start on "Waitlist released", and those message the confirmed signups. With no such automation live, nobody is messaged, so check first. Confirm before you release.
 - `organization_get_marketing_webhook_secret` returns a secret that lets anyone forge calls the organizer's server trusts. Give it only to the person who asked, and never put it in shared text.
 
 ## Ask first, every time
