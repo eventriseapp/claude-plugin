@@ -20,7 +20,7 @@ An `insufficient_scope` error names the missing one. Ask the person to reconnect
 
 Owners and admins can do everything. Event managers and event editors work on sites tied to events assigned to them. Analysts only read. Deleting a site, changing its address after it exists, and custom domains need an owner or admin. A `forbidden` error is about the role, so reconnecting won't help.
 
-An `unavailable` error means websites, or the part that edits content, can't be reached right now. Tell the person and stop; don't loop.
+An `unavailable` error means websites, or the part that edits content, can't be reached right now. Tell the person and stop; don't loop. One that says "nothing changed. Try again in a moment." was only busy: send that call once more.
 
 A `rate_limited` error means too many calls of one kind in a short time. Wait the `retry_after_seconds` it gives before the next one; never retry in a loop.
 
@@ -48,7 +48,9 @@ Ticket and event sections show the event's own data. To change a ticket, price o
 - The design works the same way: `organization_get_site_design`, then `organization_update_site_design`.
 - Someone may have the page or design open in the browser, and replacing the draft swaps it in front of them. Always send the `draft_version` from your read. If the draft changed since, the call answers `stale_draft` and nothing changes: read again, make your change on what you get, and retry. Never leave `draft_version` out to get past it.
 - For site and page settings, send the `lock_version` from your last read. `stale_draft` means someone saved since: read again, then retry.
+- Change one page with one call at a time. Two changes sent together for the same page end as one stored and one `stale_draft`.
 - If an `unavailable` error says a change or section couldn't be confirmed, it may have gone in. Read the content before you send anything again.
+- The answer is the stored draft. Compare it with what you sent: blocks and settings Eventrise doesn't know, and blocks nested too deep, are left out without an error.
 
 ## Images
 
