@@ -38,6 +38,7 @@ A `rate_limited` error means too many calls of one kind in a short time. Wait th
 3. `organization_create_site` with a `name` and the `starter`. Visitors see nothing yet.
 4. Replace the example words. Ready-made pages and sections can carry made-up dates, places, figures and quotes. Read every page, put in the organizer's own facts and ask for what's missing. Never invent a quote, sponsor or number, and never leave an example one in.
 5. More pages: `organization_create_site_page`, blank or from a ready-made page. A page you add or copy (`organization_duplicate_site_page`) starts as a draft, so set its `status` to `published` before you publish it. `organization_reorder_site_pages` sets the menu order.
+6. A second site like one they have: `organization_duplicate_site` copies its settings, design, pages and images. The copy is unpublished, with "copy" in its name and address and no custom domains, so rename it, change what differs and publish it like a new site.
 
 Ticket and event sections show the event's own data. To change a ticket, price or date, change the event (see `event-setup`), not the site.
 
