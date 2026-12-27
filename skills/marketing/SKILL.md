@@ -75,7 +75,15 @@ Responses:
 
 To hear about each new response, `organization_create_marketing_form_notification` sends it to team members, outside addresses that confirm first, a Slack channel or a Google Sheet. It messages real people from the next response on, so confirm who. `organization_send_marketing_form_test` sends a sample to those same people. Slack and Google are connected in the Eventrise dashboard, not here.
 
-To send a form to ticket holders, put its `hosted_url` in an automation email that starts when someone gets a ticket. Each person's link is their own, so a response's `from` names the ticket and order it came through. A link can be forwarded: say whose link it was, not who answered.
+When every ticket holder has to fill in a form (a waiver, sizes, dietary needs), attach it to the event with `organization_set_event_form`. Each admission ticket gets its own link in the ticket email, which also reaches people who unsubscribed from marketing. It can be marked required, which is a label: it never blocks buying or check-in. Unless you turn it off, one reminder goes out by itself, 3 days before the event by default, so say so when you confirm.
+
+- `organization_get_event_form` shows the settings and how many tickets are filled in. `organization_list_event_form_statuses` says which attendees, never their answers.
+- `organization_send_event_form_reminder` emails everyone who hasn't filled it in, at most once a day per event. Read `recipients_count` first, say how many people, and wait for a yes.
+- `organization_remove_event_form` stops asking and keeps the responses.
+
+These need `events:read` and `events:write`, and `attendees:read` for the statuses, not a marketing permission.
+
+For an optional follow-up, such as a survey, put the form's `hosted_url` in an automation email that starts when someone gets a ticket. Each person's link is their own, so a response's `from` names the ticket and order it came through. A link can be forwarded: say whose link it was, not who answered.
 
 ## Signup forms, templates and waitlists
 
