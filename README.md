@@ -17,7 +17,7 @@ This plugin connects Claude to the Eventrise connector and adds skills, commands
 | `sales-and-reports` | Sales, revenue, sources, tax and payout reports, scheduled report emails |
 | `attendees-and-checkin` | Finding people and orders, check-in, door counts, ticket changes and comps |
 | `promotions` | Promo codes, group discounts, tracking links, featured events |
-| `marketing` | Email, push and SMS campaigns, automations, contacts and segments, forms, the sending domain and SMS number |
+| `marketing` | Email, push and SMS campaigns, automations, contacts and segments, signup forms, custom forms and their responses, the sending domain and SMS number |
 | `websites` | Building a site from a ready-made start, pages, design and images, preview and publish, custom domains |
 | `refunds` | The refund queue, refunding a ticket, cancelling an order |
 | `settlement-and-finance` | Budgets, costs, vendors, invoices, organizer fees, locking the settlement |
