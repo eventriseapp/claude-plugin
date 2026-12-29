@@ -14,7 +14,7 @@ This plugin connects Claude to the Eventrise connector and adds skills, commands
 | --- | --- |
 | `eventrise-basics` | Picking the organization, reading money and dates, errors, and confirming before changes |
 | `event-setup` | Building an event as a draft, passing the publish checklist, publishing |
-| `sales-and-reports` | Sales, revenue, sources, tax and payout reports, scheduled report emails |
+| `sales-and-reports` | Sales, revenue, sources, tax and payout reports, scheduled reports, Google Sheets |
 | `attendees-and-checkin` | Finding people and orders, check-in, door counts, ticket changes and comps |
 | `promotions` | Promo codes, group discounts, tracking links, featured events |
 | `marketing` | Email, push and SMS campaigns, automations, contacts and segments, signup forms, custom forms and their responses, the sending domain and SMS number |

@@ -1,6 +1,6 @@
 ---
 name: sales-and-reports
-description: Answer questions about Eventrise ticket sales, revenue, traffic sources and attendance, and set up recurring emailed reports. Use for "how are sales", sales summaries, revenue by ticket type or day, sales tax, payouts, or scheduling a report.
+description: Answer questions about Eventrise ticket sales, revenue, traffic sources and attendance, set up recurring reports, and send a report, an event's orders and attendees or a form's signups to Google Sheets. Use for "how are sales", sales summaries, revenue by ticket type or day, sales tax, payouts, scheduling a report, or "put this in a Google Sheet".
 ---
 
 # Sales and reports
@@ -35,4 +35,21 @@ Follow `eventrise-basics` for the organization, money units and paging.
 
 ## Recurring reports
 
-`organization_create_scheduled_report` emails a CSV on a schedule. Confirm the report, the frequency and the recipients before you create it. List existing ones with `organization_list_scheduled_reports`; `organization_delete_scheduled_report` stops one at once, so confirm first.
+`organization_create_scheduled_report` sends a report on a schedule: a CSV by email to `recipients`, to a Google Sheet with `deliver_to_sheet: true`, or both. It needs at least one of the two. Confirm the report, the frequency and where it goes before you create it. List existing ones with `organization_list_scheduled_reports`; `organization_delete_scheduled_report` stops one at once, so confirm first.
+
+A schedule's Google Sheet is one spreadsheet whose `Report` tab is replaced on every run. Its first fill starts as soon as the schedule is saved, and each schedule says in `google_sheet` where its spreadsheet is and whether it needs attention.
+
+## Google Sheets
+
+A report, an event's orders and attendees, or a form's signups can go to a spreadsheet in the Google account the organization connected. Google is connected in the Eventrise dashboard, under Settings and then Integrations, not here: `organization_list_google_sheets` says in `meta.connection` whether it is.
+
+- **A report, once.** `organization_create_google_sheet` with `kind: "REPORT"` and a `report_type` writes that report's rows in a new spreadsheet each time. It takes `event_id`, `created_at_from` and `created_at_to`, and `event_ids` or `event_tags` for sales by event. Whoever may view the report may send it. One person makes at most 20 new report spreadsheets an hour.
+- **An event, kept up to date.** `kind: "EVENT"` with `event_id` makes one spreadsheet per event, with an Orders tab and an Attendees tab that follow purchases, refunds, transfers and check-ins. It needs an owner or admin, and an event that has a sheet answers with that one.
+- **A form, kept up to date.** `kind: "FORM"` with `form_id` does the same for a signup, presale or waitlist form.
+- The answer is `BUILDING` until every row is in. `organization_get_google_sheet` gives the link and the state, and `NEEDS_ATTENTION` comes with the reason in plain words: pass it on.
+- `organization_update_google_sheet` with `rebuild: true` writes the tabs again from the current data, which replaces edits people made in them. At most 3 times an hour, so confirm first.
+- `organization_delete_google_sheet` ends the writes, so confirm first. The spreadsheet stays in Google Drive: Eventrise never deletes or shares a file.
+
+The file is in the Drive of the person who connected Google. Anyone else may need them to share it before the link opens, so say whose Drive it is.
+
+A sheet holds buyers' names, emails and answers. Confirm which report, event or form before you create one.
