@@ -56,6 +56,7 @@ The skills tell Claude to show you exactly what it is about to do, and to wait f
 
 ## Help
 
+- What Eventrise does in Claude: https://eventrise.com/integrations/claude
 - Documentation: https://eventrise.com/docs/mcp
 - Support: support@eventrise.com or https://eventrise.com/contact-us
 
